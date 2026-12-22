@@ -75,13 +75,13 @@
   #
   # Simple Frame Buffer
   #
-  # Active size from the stock N81A panel XML (HorizontalActive 3048,
-  # VerticalActive 2032). Without these the DEBUG frame-buffer log draws
+  # Active size of the socrates M11 panel (HorizontalActive 1440,
+  # VerticalActive 3200). Without these the DEBUG frame-buffer log draws
   # nothing after SEC clears "Display Reserved", leaving a black screen.
   # ABL's scan-out stride is assumed equal to the width; unverified.
   #
-  gSiliciumPkgTokenSpaceGuid.PcdFrameBufferWidth|3048
-  gSiliciumPkgTokenSpaceGuid.PcdFrameBufferHeight|2032
+  gSiliciumPkgTokenSpaceGuid.PcdFrameBufferWidth|1440
+  gSiliciumPkgTokenSpaceGuid.PcdFrameBufferHeight|3200
   gSiliciumPkgTokenSpaceGuid.PcdFrameBufferColorDepth|32
   # Scale 3 gives 56 lines. The log wraps, so the screen always shows the
   # newest lines; the platform debug level is left unchanged.
