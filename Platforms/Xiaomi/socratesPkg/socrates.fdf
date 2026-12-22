@@ -84,7 +84,7 @@ READ_LOCK_STATUS   = TRUE
   !include Include/RAW.inc
 
   # RAM Manager reads the RAM partition table published by the vendor stack.
-!if $(SOCRATES_VENDOR_HW) == 1
+!if $(SHENG_VENDOR_HW) == 1
   INF SiliciumPkg/Drivers/RamManagerDxe/RamManagerDxe.inf
 !endif
 
@@ -102,7 +102,7 @@ READ_LOCK_STATUS   = TRUE
   # Device Tree
   #INF EmbeddedPkg/Drivers/DtPlatformDxe/DtPlatformDxe.inf
   #FILE FREEFORM = 25462CDA-221F-47DF-AC1D-259CFAA4E326 {
-  #  SECTION RAW = socratesPkg/FdtBlob/sm8550-qualcomm-socrates.dtb
+  #  SECTION RAW = socratesPkg/FdtBlob/sm8550-qualcomm-sheng.dtb
   #  SECTION UI = "DeviceTreeBlob"
   #}
 

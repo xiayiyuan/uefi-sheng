@@ -27,7 +27,7 @@ class CommonPlatform ():
     PackagesSupported = ("socratesPkg")
     ArchSupported = ("AARCH64")
     TargetsSupported = ("DEBUG", "RELEASE")
-    Scopes = ('socrates', 'gcc_aarch64_linux', 'edk2-build')
+    Scopes = ('sheng', 'gcc_aarch64_linux', 'edk2-build')
     WorkspaceRoot = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
     PackagesPath = (
         os.path.join(os.environ.get("UNIXNU_ROOT", os.path.join(WorkspaceRoot, "..", "UniXNU")), "package"),
@@ -102,7 +102,7 @@ class SettingsManager (UpdateSettingsManager, SetupSettingsManager, PrEvalSettin
         return ("socratesPkg/socrates.dsc", {})
 
     def GetName (self):
-        return "socrates"
+        return "sheng"
 
     def GetPackagesPath (self):
         return CommonPlatform.PackagesPath
@@ -145,7 +145,7 @@ class PlatformBuilder (UefiBuilder, BuildSettingsManager):
     def SetPlatformEnv (self):
         logging.debug ("PlatformBuilder SetPlatformEnv")
 
-        self.env.SetValue ("PRODUCT_NAME", "socrates", "Platform Hardcoded")
+        self.env.SetValue ("PRODUCT_NAME", "sheng", "Platform Hardcoded")
         self.env.SetValue ("ACTIVE_PLATFORM", "socratesPkg/socrates.dsc", "Platform Hardcoded")
         self.env.SetValue ("TARGET_ARCH", "AARCH64", "Platform Hardcoded")
         self.env.SetValue ("TOOL_CHAIN_TAG", "CLANGPDB", "set default to clangpdb")

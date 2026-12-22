@@ -1,7 +1,7 @@
 /** @file
   Add available DRAM from the firmware FDT to the GCD memory map.
 
-  Memory additions use socrates's mapping limits and exclude reserved ranges.
+  Memory additions use sheng's mapping limits and exclude reserved ranges.
 **/
 
 #include <Uefi.h>
@@ -268,7 +268,7 @@ AddMemory (
 
 EFI_STATUS
 EFIAPI
-SocratesBootMemoryDxeEntry (
+ShengBootMemoryDxeEntry (
   IN EFI_HANDLE        ImageHandle,
   IN EFI_SYSTEM_TABLE  *SystemTable
   )

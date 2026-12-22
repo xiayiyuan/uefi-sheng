@@ -1,7 +1,7 @@
-# socrates firmware platform
+# sheng firmware platform
 
 The platform targets Xiaomi Pad 6S Pro, Qualcomm SM8550. It uses Kailua
-platform support and the socrates memory reservations from the pinned DTS and
+platform support and the sheng memory reservations from the pinned DTS and
 stock firmware. Source and firmware inputs are recorded in the platform
 configuration and import tools.
 
@@ -31,13 +31,13 @@ local firmware inputs. Select firmware inputs using the device configuration.
 ABL supplies a 3048x2032, 32-bit linear framebuffer. Its appended FDT needs
 `/reserved-memory/splash_region` to retain panel scanout.
 
-With `SOCRATES_VENDOR_HW = 0`, SimpleFbDxe publishes GOP for the framebuffer.
-The observed device boot displays the UniXNU menu. With `SOCRATES_VENDOR_HW = 1`,
+With `SHENG_VENDOR_HW = 0`, SimpleFbDxe publishes GOP for the framebuffer.
+The observed device boot displays the UniXNU menu. With `SHENG_VENDOR_HW = 1`,
 vendor initialization reaches ClockDxe and the panel becomes black while the
 backlight remains on. The cause of that display failure is unresolved.
 
 The stock DisplayDxe configuration includes the N81A panel XMLs and their
-original FFS GUIDs. SocratesDisplayDepexDxe supplies the required platform
+original FFS GUIDs. ShengDisplayDepexDxe supplies the required platform
 protocol markers. Panel initialization requires hardware verification.
 
 SEC selects SP_ELx. `Resources/MuPatches/Gic-Spurious.patch` masks interrupts
@@ -46,12 +46,12 @@ with an unregistered handler, including IPCC INTID `0x105`.
 ## UniXNU integration
 
 UniXNU supplies the application package and registrar. DarwinBoot loads the
-XNU kernel and ADT sidecar. UniXNU-socrates selects board firmware and boot-image
+XNU kernel and ADT sidecar. UniXNU-sheng selects board firmware and boot-image
 parameters. UniXNU-sm8550-common supplies shared XNU platform operations.
 
 `UniXNURamDiskDxe` comes from UniXNU's shared package. It publishes the
 FDT initrd as Block I/O; DiskIoDxe and FAT expose the payload filesystem.
-`SocratesBootMemoryDxe` adds DRAM within the board's mapping limits.
+`ShengBootMemoryDxe` adds DRAM within the board's mapping limits.
 Both modules are listed in the platform DSC and firmware volume.
 
 Build through the UniXNU resolver using [Building.md](../../../Building.md).

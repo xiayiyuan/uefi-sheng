@@ -14,7 +14,7 @@
 #
 ################################################################################
 [Defines]
-  PLATFORM_NAME                  = socrates
+  PLATFORM_NAME                  = sheng
   PLATFORM_GUID                  = A8854916-202A-456E-A74B-FF22ECB1FCF9
   PLATFORM_VERSION               = 0.1
   DSC_SPECIFICATION              = 0x00010005
@@ -31,12 +31,12 @@
   # 1 = also load the stock vendor hardware drivers (SMEM, clocks, RPMh, UFS,
   #     USB, charger, ...). Their initialization currently blanks the panel.
   #
-  SOCRATES_VENDOR_HW                = 0
-!ifndef SOCRATES_BOOT_GUARD
-  DEFINE SOCRATES_BOOT_GUARD         = 0
+  SHENG_VENDOR_HW                = 0
+!ifndef SHENG_BOOT_GUARD
+  DEFINE SHENG_BOOT_GUARD         = 0
 !endif
-!ifndef SOCRATES_RAM_GB
-  DEFINE SOCRATES_RAM_GB             = 8
+!ifndef SHENG_RAM_GB
+  DEFINE SHENG_RAM_GB             = 8
 !endif
 
   #
@@ -47,8 +47,8 @@
 
 !include KailuaPkg/KailuaPkg.dsc.inc
 
-!if ($(USE_CUSTOM_DISPLAY_DRIVER) == 1) && ($(SOCRATES_VENDOR_HW) == 0)
-  !error The stock DisplayDxe chain needs SOCRATES_VENDOR_HW = 1
+!if ($(USE_CUSTOM_DISPLAY_DRIVER) == 1) && ($(SHENG_VENDOR_HW) == 0)
+  !error The stock DisplayDxe chain needs SHENG_VENDOR_HW = 1
 !endif
 
 [PcdsFixedAtBuild]
@@ -67,10 +67,10 @@
   # SMBIOS
   #
   gSiliciumPkgTokenSpaceGuid.PcdSmbiosSystemManufacturer|"Xiaomi"
-  gSiliciumPkgTokenSpaceGuid.PcdSmbiosSystemModel|"socrates"
-  gSiliciumPkgTokenSpaceGuid.PcdSmbiosSystemRetailModel|"socrates"
-  gSiliciumPkgTokenSpaceGuid.PcdSmbiosSystemRetailSku|"socrates"
-  gSiliciumPkgTokenSpaceGuid.PcdSmbiosSystemBoardModel|"socrates"
+  gSiliciumPkgTokenSpaceGuid.PcdSmbiosSystemModel|"sheng"
+  gSiliciumPkgTokenSpaceGuid.PcdSmbiosSystemRetailModel|"sheng"
+  gSiliciumPkgTokenSpaceGuid.PcdSmbiosSystemRetailSku|"sheng"
+  gSiliciumPkgTokenSpaceGuid.PcdSmbiosSystemBoardModel|"sheng"
 
   #
   # Simple Frame Buffer
@@ -93,22 +93,22 @@
   # Platform PEI
   #
   gQcomPkgTokenSpaceGuid.PcdPlatformType|"LA"
-!if $(SOCRATES_VENDOR_HW) == 0
+!if $(SHENG_VENDOR_HW) == 0
   # Intermittent stall right after "MMU: enabled" (int-103 photos): PlatformPeim scanned the stock UEFI's leftover FD window and
   # called into its scheduler protocol. Without the stock vendor drivers nothing reads those HOBs.
   gQcomPkgTokenSpaceGuid.PcdBuildXblHobs|FALSE
 !endif
 
 [LibraryClasses]
-!if $(SOCRATES_BOOT_GUARD) == 1
-  PlatformSecLib|socratesPkg/Library/SocratesPlatformSecLib/SocratesPlatformSecLib.inf
+!if $(SHENG_BOOT_GUARD) == 1
+  PlatformSecLib|socratesPkg/Library/ShengPlatformSecLib/ShengPlatformSecLib.inf
 !endif
   #
   # Memory Libraries
   #
   MemoryMapLib|socratesPkg/Library/MemoryMapLib/MemoryMapLib.inf
-!if $(SOCRATES_VENDOR_HW) == 0
-!if $(SOCRATES_BOOT_GUARD) == 0
+!if $(SHENG_VENDOR_HW) == 0
+!if $(SHENG_BOOT_GUARD) == 0
   PlatformSecLib|socratesPkg/Library/PlatformSecLib/PlatformSecLib.inf
 !endif
 !endif
@@ -119,19 +119,19 @@
   ConfigurationMapLib|socratesPkg/Library/ConfigurationMapLib/ConfigurationMapLib.inf
 
 [Components]
-!if $(SOCRATES_BOOT_GUARD) == 1
-  socratesPkg/Drivers/SocratesBootGuardDxe/SocratesBootGuardDxe.inf
+!if $(SHENG_BOOT_GUARD) == 1
+  socratesPkg/Drivers/ShengBootGuardDxe/ShengBootGuardDxe.inf
 !endif
   #
   # ACPI Tables
   #
   UniXNUPkg/Application/UniXNU/UniXNU.inf
   UniXNUPkg/Driver/UniXNUDxe/UniXNUDxe.inf
-  socratesPkg/Drivers/SocratesDisplayDepexDxe/SocratesDisplayDepexDxe.inf
-  socratesPkg/Drivers/SocratesGopLogDxe/SocratesGopLogDxe.inf
-  socratesPkg/Drivers/SocratesBootMemoryDxe/SocratesBootMemoryDxe.inf
+  socratesPkg/Drivers/ShengDisplayDepexDxe/ShengDisplayDepexDxe.inf
+  socratesPkg/Drivers/ShengGopLogDxe/ShengGopLogDxe.inf
+  socratesPkg/Drivers/ShengBootMemoryDxe/ShengBootMemoryDxe.inf
   UniXNUPkg/Driver/UniXNURamDiskDxe/UniXNURamDiskDxe.inf
-  socratesPkg/Drivers/SocratesKeyInputDxe/SocratesKeyInputDxe.inf
+  socratesPkg/Drivers/ShengKeyInputDxe/ShengKeyInputDxe.inf
   DarwinBootPkg/Driver/DarwinBoot.inf
 
 [LibraryClasses]
@@ -139,12 +139,12 @@
   FdtLib|MdePkg/Library/BaseFdtLib/BaseFdtLib.inf
 
 [BuildOptions]
-!if $(SOCRATES_RAM_GB) == 16
-  *_*_AARCH64_CC_FLAGS = -DSOCRATES_16GB_MEMORY_MAP=1
-!elseif $(SOCRATES_RAM_GB) == 12
-  *_*_AARCH64_CC_FLAGS = -DSOCRATES_12GB_MEMORY_MAP=1
-!elseif $(SOCRATES_RAM_GB) == 8
-  *_*_AARCH64_CC_FLAGS = -DSOCRATES_8GB_MEMORY_MAP=1
+!if $(SHENG_RAM_GB) == 16
+  *_*_AARCH64_CC_FLAGS = -DSHENG_16GB_MEMORY_MAP=1
+!elseif $(SHENG_RAM_GB) == 12
+  *_*_AARCH64_CC_FLAGS = -DSHENG_12GB_MEMORY_MAP=1
+!elseif $(SHENG_RAM_GB) == 8
+  *_*_AARCH64_CC_FLAGS = -DSHENG_8GB_MEMORY_MAP=1
 !else
-  !error SOCRATES_RAM_GB must be 8, 12, or 16
+  !error SHENG_RAM_GB must be 8, 12, or 16
 !endif

@@ -2,7 +2,7 @@
   The tablet's power and volume keys as a SimpleTextIn device.
 
   The boot manager navigates with ordinary console keys. This driver reads the three hardware keys through the SPMI PMIC arbiter
-  (SocratesSpmiKeys.h has the register facts) and presents them as keys: volume up = Up, volume down = Down, power = Enter. It only
+  (ShengSpmiKeys.h has the register facts) and presents them as keys: volume up = Up, volume down = Down, power = Enter. It only
   reads; polling stops when boot services end, so nothing is left running for the kernel, which uses the same arbiter later.
 
   SPDX-License-Identifier: BSD-2-Clause-Patent
@@ -22,7 +22,7 @@
 #include <Guid/EventGroup.h>
 #include <Guid/GlobalVariable.h>
 
-#include "SocratesSpmiKeys.h"
+#include "ShengSpmiKeys.h"
 
 #define POLL_MS         20
 #define REPEAT_DELAY    25     // polls (500 ms) before a held volume key repeats
@@ -36,9 +36,9 @@
 typedef struct {
   VENDOR_DEVICE_PATH          Vendor;
   EFI_DEVICE_PATH_PROTOCOL    End;
-} SOCRATES_KEY_DEVICE_PATH;
+} SHENG_KEY_DEVICE_PATH;
 
-STATIC SOCRATES_KEY_DEVICE_PATH  mPath = {
+STATIC SHENG_KEY_DEVICE_PATH  mPath = {
   {
     { HARDWARE_DEVICE_PATH, HW_VENDOR_DP, { sizeof (VENDOR_DEVICE_PATH), 0 } },
     { 0x74921D8A, 0x54BD, 0x4855, { 0x94, 0xD4, 0x16, 0xC6, 0x9C, 0xC9, 0xCB, 0x7F } }
@@ -140,7 +140,7 @@ Poll (
   if (sk_sample (&mArbiter, &mKeys, &Pressed) != 0) {
     if (++mFailures >= MAX_FAILURES) {
       gBS->SetTimer (mTimer, TimerCancel, 0);
-      DEBUG ((DEBUG_ERROR, "SocratesKeyInput: too many failed samples, polling stopped\n"));
+      DEBUG ((DEBUG_ERROR, "ShengKeyInput: too many failed samples, polling stopped\n"));
     }
 
     return;
@@ -238,7 +238,7 @@ AddToConIn (
 
 EFI_STATUS
 EFIAPI
-SocratesKeyInputDxeEntry (
+ShengKeyInputDxeEntry (
   IN EFI_HANDLE        ImageHandle,
   IN EFI_SYSTEM_TABLE  *SystemTable
   )
@@ -252,11 +252,11 @@ SocratesKeyInputDxeEntry (
 
   Rc = sk_open (&mArbiter, &mKeys);
   if (Rc != 0) {
-    DEBUG ((DEBUG_ERROR, "SocratesKeyInput: arbiter lookup failed (%d), no keys\n", Rc));
+    DEBUG ((DEBUG_ERROR, "ShengKeyInput: arbiter lookup failed (%d), no keys\n", Rc));
     return EFI_UNSUPPORTED;
   }
 
-  DEBUG ((DEBUG_INFO, "SocratesKeyInput: PON apid %d, volume up apid %d\n", mKeys.pon, mKeys.gpio));
+  DEBUG ((DEBUG_INFO, "ShengKeyInput: PON apid %d, volume up apid %d\n", mKeys.pon, mKeys.gpio));
 
   Status = gBS->CreateEvent (EVT_NOTIFY_WAIT, TPL_NOTIFY, KeyWait, NULL, &mInput.WaitForKey);
   if (EFI_ERROR (Status)) {
@@ -286,7 +286,7 @@ SocratesKeyInputDxeEntry (
   if (!EFI_ERROR (Status)) {
     EFI_STATUS  Listed = AddToConIn ();
 
-    DEBUG ((DEBUG_INFO, "SocratesKeyInput: ConIn %r\n", Listed));
+    DEBUG ((DEBUG_INFO, "ShengKeyInput: ConIn %r\n", Listed));
     //
     // Binds the console stack now when it is already loaded; otherwise the boot manager's connect pass does.
     //

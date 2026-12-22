@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
-#ifndef SOCRATES_BOOT_GUARD_H
-#define SOCRATES_BOOT_GUARD_H
+#ifndef SHENG_BOOT_GUARD_H
+#define SHENG_BOOT_GUARD_H
 #include <Base.h>
 #define BOOT_RESET_CORE_TYPES
 typedef UINT8 uint8_t;
@@ -8,7 +8,7 @@ typedef UINT32 uint32_t;
 #include "BootResetCore.h"
 
 STATIC inline INT64
-SocratesWatchdogCall (UINT64 Function, UINT64 Arg1, UINT64 Arg2)
+ShengWatchdogCall (UINT64 Function, UINT64 Arg1, UINT64 Arg2)
 {
   register UINT64 X0 __asm__("x0") = Function;
   register UINT64 X1 __asm__("x1") = Arg1;
@@ -21,7 +21,7 @@ SocratesWatchdogCall (UINT64 Function, UINT64 Arg1, UINT64 Arg2)
 }
 
 STATIC inline UINT64
-SocratesBootTicks (VOID)
+ShengBootTicks (VOID)
 {
   UINT64 Value;
   __asm__ volatile ("isb\n\tmrs %0, cntpct_el0" : "=r" (Value));
@@ -29,7 +29,7 @@ SocratesBootTicks (VOID)
 }
 
 STATIC inline UINT64
-SocratesBootFrequency (VOID)
+ShengBootFrequency (VOID)
 {
   UINT64 Value;
   __asm__ volatile ("mrs %0, cntfrq_el0" : "=r" (Value));

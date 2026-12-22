@@ -2,8 +2,8 @@ APRIORI DXE {
   INF MdeModulePkg/Core/Dxe/DxeMain.inf
   INF MdeModulePkg/Universal/PCD/Dxe/Pcd.inf
 
-!if $(SOCRATES_VENDOR_HW) == 1
-  INF Binaries/socrates/QcomPkg/Drivers/EnvDxe/EnvDxe.inf
+!if $(SHENG_VENDOR_HW) == 1
+  INF Binaries/sheng/QcomPkg/Drivers/EnvDxe/EnvDxe.inf
 !endif
 
   INF MdeModulePkg/Universal/ReportStatusCodeRouter/RuntimeDxe/ReportStatusCodeRouterRuntimeDxe.inf
@@ -13,73 +13,73 @@ APRIORI DXE {
   INF ArmPkg/Drivers/ArmGicDxe/ArmGicDxe.inf
   INF EmbeddedPkg/MetronomeDxe/MetronomeDxe.inf
   INF ArmPkg/Drivers/TimerDxe/TimerDxe.inf
-!if $(SOCRATES_BOOT_GUARD) == 1
-  INF socratesPkg/Drivers/SocratesBootGuardDxe/SocratesBootGuardDxe.inf
+!if $(SHENG_BOOT_GUARD) == 1
+  INF socratesPkg/Drivers/ShengBootGuardDxe/ShengBootGuardDxe.inf
 !endif
 
-!if $(SOCRATES_VENDOR_HW) == 1
-  INF Binaries/socrates/QcomPkg/Drivers/SmemDxe/SmemDxe.inf
-  INF Binaries/socrates/QcomPkg/Drivers/DALSYSDxe/DALSYSDxe.inf
-  INF Binaries/socrates/QcomPkg/Drivers/HWIODxe/HWIODxe.inf
-  INF Binaries/socrates/QcomPkg/Drivers/ChipInfoDxe/ChipInfoDxe.inf
-  INF Binaries/socrates/QcomPkg/Drivers/PlatformInfoDxe/PlatformInfoDxe.inf
-  INF Binaries/socrates/QcomPkg/Drivers/ProjectInfoDxe/ProjectInfoDxe.inf
-  INF Binaries/socrates/QcomPkg/Drivers/HALIOMMUDxe/HALIOMMUDxe.inf
-  INF Binaries/socrates/QcomPkg/Drivers/ULogDxe/ULogDxe.inf
-  INF Binaries/socrates/QcomPkg/Drivers/IPCCDxe/IPCCDxe.inf
-  INF Binaries/socrates/QcomPkg/Drivers/GLinkDxe/GLinkDxe.inf
-  INF Binaries/socrates/QcomPkg/Drivers/CmdDbDxe/CmdDbDxe.inf
-  INF Binaries/socrates/QcomPkg/Drivers/PwrUtilsDxe/PwrUtilsDxe.inf
-  INF Binaries/socrates/QcomPkg/Drivers/NpaDxe/NpaDxe.inf
-  INF Binaries/socrates/QcomPkg/Drivers/RpmhDxe/RpmhDxe.inf
-  INF Binaries/socrates/QcomPkg/Drivers/VcsDxe/VcsDxe.inf
-  INF Binaries/socrates/QcomPkg/Drivers/ClockDxe/ClockDxe.inf
-  INF Binaries/socrates/QcomPkg/Drivers/ICBDxe/ICBDxe.inf
-  INF Binaries/socrates/QcomPkg/Drivers/ShmBridgeDxe/ShmBridgeDxeLA.inf
-  INF Binaries/socrates/QcomPkg/Drivers/TzDxe/ScmDxeCompat.inf
-  INF Binaries/socrates/QcomPkg/Drivers/TLMMDxe/TLMMDxe.inf
-  INF Binaries/socrates/QcomPkg/Drivers/I2CDxe/I2CDxe.inf
-  INF Binaries/socrates/QcomPkg/Drivers/SPMIDxe/SPMIDxe.inf
+!if $(SHENG_VENDOR_HW) == 1
+  INF Binaries/sheng/QcomPkg/Drivers/SmemDxe/SmemDxe.inf
+  INF Binaries/sheng/QcomPkg/Drivers/DALSYSDxe/DALSYSDxe.inf
+  INF Binaries/sheng/QcomPkg/Drivers/HWIODxe/HWIODxe.inf
+  INF Binaries/sheng/QcomPkg/Drivers/ChipInfoDxe/ChipInfoDxe.inf
+  INF Binaries/sheng/QcomPkg/Drivers/PlatformInfoDxe/PlatformInfoDxe.inf
+  INF Binaries/sheng/QcomPkg/Drivers/ProjectInfoDxe/ProjectInfoDxe.inf
+  INF Binaries/sheng/QcomPkg/Drivers/HALIOMMUDxe/HALIOMMUDxe.inf
+  INF Binaries/sheng/QcomPkg/Drivers/ULogDxe/ULogDxe.inf
+  INF Binaries/sheng/QcomPkg/Drivers/IPCCDxe/IPCCDxe.inf
+  INF Binaries/sheng/QcomPkg/Drivers/GLinkDxe/GLinkDxe.inf
+  INF Binaries/sheng/QcomPkg/Drivers/CmdDbDxe/CmdDbDxe.inf
+  INF Binaries/sheng/QcomPkg/Drivers/PwrUtilsDxe/PwrUtilsDxe.inf
+  INF Binaries/sheng/QcomPkg/Drivers/NpaDxe/NpaDxe.inf
+  INF Binaries/sheng/QcomPkg/Drivers/RpmhDxe/RpmhDxe.inf
+  INF Binaries/sheng/QcomPkg/Drivers/VcsDxe/VcsDxe.inf
+  INF Binaries/sheng/QcomPkg/Drivers/ClockDxe/ClockDxe.inf
+  INF Binaries/sheng/QcomPkg/Drivers/ICBDxe/ICBDxe.inf
+  INF Binaries/sheng/QcomPkg/Drivers/ShmBridgeDxe/ShmBridgeDxeLA.inf
+  INF Binaries/sheng/QcomPkg/Drivers/TzDxe/ScmDxeCompat.inf
+  INF Binaries/sheng/QcomPkg/Drivers/TLMMDxe/TLMMDxe.inf
+  INF Binaries/sheng/QcomPkg/Drivers/I2CDxe/I2CDxe.inf
+  INF Binaries/sheng/QcomPkg/Drivers/SPMIDxe/SPMIDxe.inf
 !endif
 
   INF MdeModulePkg/Universal/ResetSystemRuntimeDxe/ResetSystemRuntimeDxe.inf
 
-!if $(SOCRATES_VENDOR_HW) == 1
-  INF Binaries/socrates/QcomPkg/Drivers/PmicDxe/PmicDxeLa.inf
+!if $(SHENG_VENDOR_HW) == 1
+  INF Binaries/sheng/QcomPkg/Drivers/PmicDxe/PmicDxeLa.inf
 !endif
 
   INF MdeModulePkg/Universal/Disk/DiskIoDxe/DiskIoDxe.inf
   INF MdeModulePkg/Universal/Disk/PartitionDxe/PartitionDxe.inf
   INF MdeModulePkg/Universal/Disk/UnicodeCollation/EnglishDxe/EnglishDxe.inf
 
-!if $(SOCRATES_VENDOR_HW) == 1
-  INF Binaries/socrates/QcomPkg/Drivers/SdccDxe/SdccDxe.inf
-  INF Binaries/socrates/QcomPkg/Drivers/UFSDxe/UFSDxe.inf
+!if $(SHENG_VENDOR_HW) == 1
+  INF Binaries/sheng/QcomPkg/Drivers/SdccDxe/SdccDxe.inf
+  INF Binaries/sheng/QcomPkg/Drivers/UFSDxe/UFSDxe.inf
 !endif
 
   INF FatPkg/EnhancedFatDxe/Fat.inf
 
-!if $(SOCRATES_VENDOR_HW) == 1
-  INF Binaries/socrates/QcomPkg/Drivers/TzDxe/TzDxeLA.inf
+!if $(SHENG_VENDOR_HW) == 1
+  INF Binaries/sheng/QcomPkg/Drivers/TzDxe/TzDxeLA.inf
 !endif
 
   INF MdeModulePkg/Universal/Variable/RuntimeDxe/VariableRuntimeDxe.inf
 
-!if $(SOCRATES_VENDOR_HW) == 1
-  INF Binaries/socrates/QcomPkg/Drivers/DDRInfoDxe/DDRInfoDxe.inf
-  INF Binaries/socrates/QcomPkg/Drivers/FeatureEnablerDxe/FeatureEnablerDxe.inf
+!if $(SHENG_VENDOR_HW) == 1
+  INF Binaries/sheng/QcomPkg/Drivers/DDRInfoDxe/DDRInfoDxe.inf
+  INF Binaries/sheng/QcomPkg/Drivers/FeatureEnablerDxe/FeatureEnablerDxe.inf
 !endif
 !if $(USE_CUSTOM_DISPLAY_DRIVER) == 1
-  INF socratesPkg/Drivers/SocratesGopLogDxe/SocratesGopLogDxe.inf
-  INF socratesPkg/Drivers/SocratesDisplayDepexDxe/SocratesDisplayDepexDxe.inf
-  INF Binaries/socrates/QcomPkg/Drivers/DisplayDxe/DisplayDxe.inf
+  INF socratesPkg/Drivers/ShengGopLogDxe/ShengGopLogDxe.inf
+  INF socratesPkg/Drivers/ShengDisplayDepexDxe/ShengDisplayDepexDxe.inf
+  INF Binaries/sheng/QcomPkg/Drivers/DisplayDxe/DisplayDxe.inf
 !else
   INF SiliciumPkg/Drivers/SimpleFbDxe/SimpleFbDxe.inf
 !endif
-!if $(SOCRATES_VENDOR_HW) == 1
-  INF Binaries/socrates/QcomPkg/Drivers/PILProxyDxe/PILProxyDxe.inf
-  INF Binaries/socrates/QcomPkg/Drivers/PILDxe/PILDxe.inf
-  INF Binaries/socrates/QcomPkg/Drivers/SPSSDxe/SPSSDxe.inf
+!if $(SHENG_VENDOR_HW) == 1
+  INF Binaries/sheng/QcomPkg/Drivers/PILProxyDxe/PILProxyDxe.inf
+  INF Binaries/sheng/QcomPkg/Drivers/PILDxe/PILDxe.inf
+  INF Binaries/sheng/QcomPkg/Drivers/SPSSDxe/SPSSDxe.inf
 !endif
 
   INF MdeModulePkg/Universal/WatchdogTimerDxe/WatchdogTimer.inf
@@ -87,40 +87,40 @@ APRIORI DXE {
   INF EmbeddedPkg/EmbeddedMonotonicCounter/EmbeddedMonotonicCounter.inf
   INF EmbeddedPkg/RealTimeClockRuntimeDxe/RealTimeClockRuntimeDxe.inf
   INF MdeModulePkg/Universal/PrintDxe/PrintDxe.inf
-  INF Binaries/socrates/MdeModulePkg/Universal/DevicePathDxe/DevicePathDxe.inf
+  INF Binaries/sheng/MdeModulePkg/Universal/DevicePathDxe/DevicePathDxe.inf
   INF MdeModulePkg/Universal/CapsuleRuntimeDxe/CapsuleRuntimeDxe.inf
   INF MdeModulePkg/Universal/HiiDatabaseDxe/HiiDatabaseDxe.inf
   INF MdeModulePkg/Universal/BdsDxe/BdsDxe.inf
 
-!if $(SOCRATES_VENDOR_HW) == 1
-  INF Binaries/socrates/QcomPkg/Drivers/SPIDxe/SPIDxe.inf
-  INF Binaries/socrates/QcomPkg/Drivers/PmicGlinkDxe/PmicGlinkDxe.inf
-  INF Binaries/socrates/QcomPkg/Drivers/UsbPwrCtrlDxe/UsbPwrCtrlDxe.inf
-  INF Binaries/socrates/QcomPkg/Drivers/QcomChargerDxe/QcomChargerDxeLA.inf
-  INF Binaries/socrates/QcomPkg/Drivers/ChargerExDxe/ChargerExDxe.inf
-  INF Binaries/socrates/QcomPkg/Drivers/UsbfnDwc3Dxe/UsbfnDwc3Dxe.inf
-  INF Binaries/socrates/QcomPkg/Drivers/XhciPciEmulationDxe/XhciPciEmulationDxe.inf
-  INF Binaries/socrates/QcomPkg/Drivers/XhciDxe/XhciDxe.inf
+!if $(SHENG_VENDOR_HW) == 1
+  INF Binaries/sheng/QcomPkg/Drivers/SPIDxe/SPIDxe.inf
+  INF Binaries/sheng/QcomPkg/Drivers/PmicGlinkDxe/PmicGlinkDxe.inf
+  INF Binaries/sheng/QcomPkg/Drivers/UsbPwrCtrlDxe/UsbPwrCtrlDxe.inf
+  INF Binaries/sheng/QcomPkg/Drivers/QcomChargerDxe/QcomChargerDxeLA.inf
+  INF Binaries/sheng/QcomPkg/Drivers/ChargerExDxe/ChargerExDxe.inf
+  INF Binaries/sheng/QcomPkg/Drivers/UsbfnDwc3Dxe/UsbfnDwc3Dxe.inf
+  INF Binaries/sheng/QcomPkg/Drivers/XhciPciEmulationDxe/XhciPciEmulationDxe.inf
+  INF Binaries/sheng/QcomPkg/Drivers/XhciDxe/XhciDxe.inf
 !endif
 
   INF MdeModulePkg/Bus/Usb/UsbBusDxe/UsbBusDxe.inf
   INF MdeModulePkg/Bus/Usb/UsbKbDxe/UsbKbDxe.inf
   INF MdeModulePkg/Bus/Usb/UsbMassStorageDxe/UsbMassStorageDxe.inf
 
-!if $(SOCRATES_VENDOR_HW) == 1
-  INF Binaries/socrates/QcomPkg/Drivers/UsbMsdDxe/UsbMsdDxe.inf
-  INF Binaries/socrates/QcomPkg/Drivers/UsbDeviceDxe/UsbDeviceDxe.inf
-  INF Binaries/socrates/QcomPkg/Drivers/UsbConfigDxe/UsbConfigDxe.inf
-  INF Binaries/socrates/QcomPkg/Drivers/ButtonsDxe/ButtonsDxe.inf
-  INF Binaries/socrates/QcomPkg/Drivers/TsensDxe/TsensDxe.inf
+!if $(SHENG_VENDOR_HW) == 1
+  INF Binaries/sheng/QcomPkg/Drivers/UsbMsdDxe/UsbMsdDxe.inf
+  INF Binaries/sheng/QcomPkg/Drivers/UsbDeviceDxe/UsbDeviceDxe.inf
+  INF Binaries/sheng/QcomPkg/Drivers/UsbConfigDxe/UsbConfigDxe.inf
+  INF Binaries/sheng/QcomPkg/Drivers/ButtonsDxe/ButtonsDxe.inf
+  INF Binaries/sheng/QcomPkg/Drivers/TsensDxe/TsensDxe.inf
 
-  # Headless until stock socrates framebuffer data is available.
+  # Headless until stock sheng framebuffer data is available.
 
-  INF Binaries/socrates/QcomPkg/Drivers/LimitsDxe/LimitsDxe.inf
-  # Headless until stock socrates framebuffer data is available.
-  INF Binaries/socrates/QcomPkg/Drivers/GpiDxe/GpiDxe.inf
-  INF Binaries/socrates/QcomPkg/Drivers/UCDxe/UCDxe.inf
-  INF Binaries/socrates/QcomPkg/Drivers/RNGDxe/RngDxe.inf
+  INF Binaries/sheng/QcomPkg/Drivers/LimitsDxe/LimitsDxe.inf
+  # Headless until stock sheng framebuffer data is available.
+  INF Binaries/sheng/QcomPkg/Drivers/GpiDxe/GpiDxe.inf
+  INF Binaries/sheng/QcomPkg/Drivers/UCDxe/UCDxe.inf
+  INF Binaries/sheng/QcomPkg/Drivers/RNGDxe/RngDxe.inf
 !endif
 
   INF EmbeddedPkg/SimpleTextInOutSerial/SimpleTextInOutSerial.inf
@@ -128,7 +128,7 @@ APRIORI DXE {
   INF MdeModulePkg/Universal/Console/ConSplitterDxe/ConSplitterDxe.inf
   INF MdeModulePkg/Universal/Console/GraphicsConsoleDxe/GraphicsConsoleDxe.inf
 
-!if $(SOCRATES_VENDOR_HW) == 1
-  INF Binaries/socrates/QcomPkg/Drivers/RscDxe/RscDxe.inf
+!if $(SHENG_VENDOR_HW) == 1
+  INF Binaries/sheng/QcomPkg/Drivers/RscDxe/RscDxe.inf
 !endif
 }

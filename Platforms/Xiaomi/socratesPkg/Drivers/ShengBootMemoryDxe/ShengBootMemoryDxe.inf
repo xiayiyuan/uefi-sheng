@@ -1,13 +1,13 @@
 [Defines]
   INF_VERSION                    = 0x0001001B
-  BASE_NAME                      = SocratesBootMemoryDxe
+  BASE_NAME                      = ShengBootMemoryDxe
   FILE_GUID                      = 5C0E4B7A-31D2-4E8F-9A66-0B1F7D2C8E43
   MODULE_TYPE                    = DXE_DRIVER
   VERSION_STRING                 = 1.0
-  ENTRY_POINT                    = SocratesBootMemoryDxeEntry
+  ENTRY_POINT                    = ShengBootMemoryDxeEntry
 
 [Sources]
-  SocratesBootMemoryDxe.c
+  ShengBootMemoryDxe.c
 
 [Packages]
   MdePkg/MdePkg.dec

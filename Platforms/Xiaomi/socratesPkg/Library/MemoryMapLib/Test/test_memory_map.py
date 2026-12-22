@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Host qualification of SocratesPrepareMemoryMap() R1 ("Kernel" 0xA8000000+256 MiB reclaim)."""
+"""Host qualification of ShengPrepareMemoryMap() R1 ("Kernel" 0xA8000000+256 MiB reclaim)."""
 from pathlib import Path
 import ctypes
 import struct
@@ -10,7 +10,7 @@ MM_DIR = Path(__file__).resolve().parent.parent
 
 
 def build_fdt(memory_ranges, reserved_nodes, memreserve, initrd_start, initrd_end, mpss_disabled=True, ddr_size=8):
-    """Build a valid v17 FDT matching socrates 8 GiB layout."""
+    """Build a valid v17 FDT matching sheng 8 GiB layout."""
     strings = bytearray()
     str_off = {}
 
@@ -276,7 +276,7 @@ int run_prepare_at(uint64_t fdt_addr, const void *fdt_bytes, size_t fdt_len,
                    MAP_PRIVATE | MAP_ANON | MAP_FIXED, -1, 0);
   if (buf == MAP_FAILED) return -1;
   memcpy(buf, fdt_bytes, fdt_len);
-  SocratesPrepareMemoryMap(buf);
+  ShengPrepareMemoryMap(buf);
   EFI_MEMORY_REGION_DESCRIPTOR *descs = NULL;
   uint8_t cnt = 0;
   GetMemoryMap(&descs, &cnt);
@@ -288,7 +288,7 @@ int run_prepare_at(uint64_t fdt_addr, const void *fdt_bytes, size_t fdt_len,
 }
 
 int run_fallback(EFI_MEMORY_REGION_DESCRIPTOR *out_desc, uint8_t *out_count) {
-  SocratesPrepareMemoryMap(NULL);
+  ShengPrepareMemoryMap(NULL);
   EFI_MEMORY_REGION_DESCRIPTOR *descs = NULL;
   uint8_t cnt = 0;
   GetMemoryMap(&descs, &cnt);
@@ -300,7 +300,7 @@ int run_fallback(EFI_MEMORY_REGION_DESCRIPTOR *out_desc, uint8_t *out_count) {
     lib = work / 'mm.dylib'
     subprocess.run([
         'clang', '-Wall', '-Wextra', '-Werror', '-fsanitize=undefined', '-fno-sanitize-recover=all',
-        '-DSOCRATES_RD_MAILBOX_ADDR=0',
+        '-DSHENG_RD_MAILBOX_ADDR=0',
         *extra_cflags, '-shared', '-fPIC', '-I', str(work), '-I', str(MM_DIR), str(harness), '-o', str(lib)
     ], check=True)
     return ctypes.CDLL(str(lib))
@@ -310,7 +310,7 @@ def run_case(lib, fdt_addr, fdt_blob):
     out = (Descriptor * 128)()
     cnt = ctypes.c_uint8(0)
     rc = lib.run_prepare_at(ctypes.c_uint64(fdt_addr), fdt_blob, len(fdt_blob), out, ctypes.byref(cnt))
-    assert rc == 1, f'SocratesPrepareMemoryMap fell back to static map (rc={rc})'
+    assert rc == 1, f'ShengPrepareMemoryMap fell back to static map (rc={rc})'
     return [out[i] for i in range(cnt.value)]
 
 
@@ -395,9 +395,9 @@ def main():
         rmtfs_off = [d for d in descs4 if d.Address == 0xCCD00000]
         assert len(rmtfs_off) == 1 and rmtfs_off[0].Length == 0x00280000 and rmtfs_off[0].MemoryType == RESERV, rmtfs_off
 
-        # Case 5: SOCRATES_RECLAIM_ABL_FREE=0 rollback switch keeps both Demura and rmtfs Reserv
+        # Case 5: SHENG_RECLAIM_ABL_FREE=0 rollback switch keeps both Demura and rmtfs Reserv
         with tempfile.TemporaryDirectory() as td_rb:
-            lib_rb = compile_host(Path(td_rb), extra_cflags=('-DSOCRATES_RECLAIM_ABL_FREE=0',))
+            lib_rb = compile_host(Path(td_rb), extra_cflags=('-DSHENG_RECLAIM_ABL_FREE=0',))
             descs_rb = run_case(lib_rb, fdt_addr, fdt3)
             demura_rb = [d for d in descs_rb if d.Address == 0xA3080000]
             rmtfs_rb = [d for d in descs_rb if d.Address == 0xCCD00000]
@@ -408,9 +408,9 @@ def main():
 
         # Case 6: Per-SKU static fallback & FDT safety cuts (8 GiB, 12 GiB, 16 GiB)
         for sku_label, cflags, exp_low_len, exp_high_len, exp_e7cb_type in [
-            ('8gb', ('-DSOCRATES_8GB_MEMORY_MAP=1',), 0x3B300000, 0x140000000, CONV),
-            ('12gb', ('-DSOCRATES_12GB_MEMORY_MAP=1',), 0x39D00000, 0x240000000, RESERV),
-            ('16gb', ('-DSOCRATES_16GB_MEMORY_MAP=1',), 0x38700000, 0x340000000, RESERV),
+            ('8gb', ('-DSHENG_8GB_MEMORY_MAP=1',), 0x3B300000, 0x140000000, CONV),
+            ('12gb', ('-DSHENG_12GB_MEMORY_MAP=1',), 0x39D00000, 0x240000000, RESERV),
+            ('16gb', ('-DSHENG_16GB_MEMORY_MAP=1',), 0x38700000, 0x340000000, RESERV),
         ]:
             with tempfile.TemporaryDirectory() as td_sku:
                 lib_sku = compile_host(Path(td_sku), extra_cflags=cflags)
@@ -445,7 +445,7 @@ def main():
 
         # Case 7: 12 GiB dynamic layout + high-bank /reserved-memory carveout stays Reserv
         with tempfile.TemporaryDirectory() as td_12:
-            lib_12 = compile_host(Path(td_12), extra_cflags=('-DSOCRATES_12GB_MEMORY_MAP=1',))
+            lib_12 = compile_host(Path(td_12), extra_cflags=('-DSHENG_12GB_MEMORY_MAP=1',))
             mem_12g = [(0x80000000, 0x80000000), (0x880000000, 0x39D00000), (0x8C0000000, 0x240000000)]
             high_carve_res = demura_res + [('high_carve@900000000', [(0x900000000, 0x01000000)], 'okay')]
             fdt_12g = build_fdt(mem_12g, high_carve_res, [], 0xAA000000, 0xAEB00000, mpss_disabled=True, ddr_size=12)
@@ -461,7 +461,7 @@ def main():
 
         # Case 8: 16 GiB dynamic layout clamps bank 1 low at 0x8B8700000 and exposes 13 GiB bank 1 high
         with tempfile.TemporaryDirectory() as td_16:
-            lib_16 = compile_host(Path(td_16), extra_cflags=('-DSOCRATES_16GB_MEMORY_MAP=1',))
+            lib_16 = compile_host(Path(td_16), extra_cflags=('-DSHENG_16GB_MEMORY_MAP=1',))
             mem_16g = [(0x80000000, 0x80000000), (0x880000000, 0x38700000), (0x8C0000000, 0x340000000)]
             fdt_16g = build_fdt(mem_16g, demura_res, [], 0xAA000000, 0xAEB00000, mpss_disabled=True, ddr_size=16)
             fdt_16g_end = (fdt_addr + len(fdt_16g) + 0xFFF) & ~0xFFF
@@ -472,7 +472,7 @@ def main():
             fdt_16g_res = [d for d in descs_16g if d.Address == fdt_addr and d.Address + d.Length == fdt_16g_end and d.MemoryType == RESERV]
             assert len(fdt_16g_res) == 1, fdt_16g_res
 
-        print(f'PASS: SocratesPrepareMemoryMap 8/12/16 GiB targets: count={len(descs1)}/128, '
+        print(f'PASS: ShengPrepareMemoryMap 8/12/16 GiB targets: count={len(descs1)}/128, '
               f'reclaimed={reclaimed_mib:.2f} MiB Conv, HyperOS3/SKU cuts + Inputs[0..1] + ABL reserved + UEFI FD + GOP strictly preserved')
 
 

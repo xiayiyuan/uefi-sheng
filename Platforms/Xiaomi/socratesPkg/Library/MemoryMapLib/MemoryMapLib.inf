@@ -8,7 +8,7 @@
 
 [Sources]
   MemoryMapLib.c
-  SocratesMemoryMap.h
+  ShengMemoryMap.h
 
 [Packages]
   ArmPkg/ArmPkg.dec

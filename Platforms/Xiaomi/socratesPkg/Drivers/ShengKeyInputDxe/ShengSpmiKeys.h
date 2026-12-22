@@ -11,8 +11,8 @@
 
   SPDX-License-Identifier: BSD-2-Clause-Patent
 **/
-#ifndef SOCRATES_SPMI_KEYS_H_
-#define SOCRATES_SPMI_KEYS_H_
+#ifndef SHENG_SPMI_KEYS_H_
+#define SHENG_SPMI_KEYS_H_
 
 #include <stdint.h>
 

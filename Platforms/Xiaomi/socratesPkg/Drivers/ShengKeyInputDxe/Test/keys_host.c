@@ -1,10 +1,10 @@
-// Host test of SocratesSpmiKeys.h against a software model of the arbiter's observer channels.
+// Host test of ShengSpmiKeys.h against a software model of the arbiter's observer channels.
 #include <assert.h>
 #include <pthread.h>
 #include <stdio.h>
 #include <string.h>
 #include <unistd.h>
-#include "../SocratesSpmiKeys.h"
+#include "../ShengSpmiKeys.h"
 
 static volatile uint32_t core[0x3000 / 4];
 static volatile uint32_t obs[0x8000 / 4];
